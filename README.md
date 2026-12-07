@@ -8,8 +8,9 @@
 2. 版角台账
 3. 条纹试算
 4. 拉样交接
+5. 版库备版
 
-核心数据包括 套色版对、网线参数、条纹复核单。
+核心数据包括 套色版对、网线参数、条纹复核单、实物版框、离线巡检单。
 
 ## 浏览器计算
 
@@ -62,11 +63,13 @@ src/                         浏览器端应用
     records.ts               「版角台账」的录入字段与初始样例
     controls.ts              「条纹试算」的参数与对比方案
     analysis.ts              用两组网线空间频率向量之差计算干涉条纹尺度与方向
+  plate-library/             版库实物框、离线巡检单与备版风险处置规则
   pages/                     路由页面
     Overview.vue             「套色台」的示例图与当前进度
     Records.vue              「版角台账」的维护、检索和分组筛选
     Workbench.vue            「条纹试算」的参数调整、选样与复核结果
     Handoff.vue              「拉样交接」的历史、签发与凭证下载
+    PlateLibrary.vue         「版库备版」按实物版框合并离线巡检单并处置待认号记录
   components/                跨页面的界面组件
     FieldInput.vue           按字段类型显示数值、文本或选项输入
     MetricsStrip.vue         显示关键指标及读数口径
@@ -81,6 +84,7 @@ src/                         浏览器端应用
     workspace.ts             项目信息、路由路径、角色权限与数字显示
     state.ts                 协调记录更新、演算与交接签发
     storage.ts               站点隔离存储、样例装载与读写保护
+    plateStorage.ts          版库备版决定与巡检归单的浏览器存储
     validation.ts            字段范围、选项和输入转换规则
     records.ts               记录查找、分组与选样
     exports.ts               创建和下载交接 JSON
